@@ -7,10 +7,14 @@ An end-to-end implementation and interactive single-page web interface for Inter
 
 ## Overview
 
-This repository implements the complete preprocessing, feature selection, metaheuristic hyperparameter optimization, model training, benchmarking, adversarial robustness evaluation, and real-time single-page inference UI across two public IoMT datasets:
+This repository implements the complete preprocessing, feature selection, metaheuristic hyperparameter optimization, model training, benchmarking, adversarial robustness evaluation, and real-time single-page inference UI across two public IoMT datasets.
 
-- **WUSTL-EHMS-2020** (`16,318` samples — `14,272` Normal / `2,046` Attack): Binary classification combining network flow metrics and patient biometric readings.
-- **ECU-IoHT** (`111,207` samples across `5` classes — `No Attack`, `ARP Spoofing`, `DoS Attack`, `Nmap Port Scan`, `Smurf Attack`): Multi-class intrusion detection on imbalanced IoHT network traffic.
+## Datasets
+
+| Dataset | Samples & Classes | Task | Official Source | Repository File |
+| --- | --- | --- | --- | --- |
+| **WUSTL-EHMS-2020** | `16,318` samples (`14,272` Normal / `2,046` Attack) | Binary classification (network flow + patient biometrics) | [Project Page](https://www.cse.wustl.edu/~jain/ehms/index.html) · [Direct CSV](https://www.cse.wustl.edu/~jain/ehms/ftp/wustl-ehms-2020_with_attacks_categories.csv) | [`wustl-ehms-2020_with_attacks_categories.csv`](data/wustl-ehms-2020_with_attacks_categories.csv) |
+| **ECU-IoHT** | `111,207` samples (`23,453` No Attack, `2,359` ARP Spoofing, `639` DoS, `6,836` Nmap PortScan, `77,920` Smurf) | 5-class classification (imbalanced IoHT network traffic) | [GitHub Repo](https://github.com/CSCRC-SCREED/ECU-IoHT/) · [Direct XLSX](https://raw.githubusercontent.com/CSCRC-SCREED/ECU-IoHT/main/dataset/ECU-IoHT-Dataset.xlsx) | [`ECU-IoHT-Dataset.xlsx`](data/ECU-IoHT-Dataset.xlsx) |
 
 ## Methodology Pipeline
 
