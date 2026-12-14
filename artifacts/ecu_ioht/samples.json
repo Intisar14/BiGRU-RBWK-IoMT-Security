@@ -1,0 +1,1627 @@
+[
+  {
+    "id": "ecu_ioht_0_277",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 9682.640221,
+      "Source": "Espressi_22:2d:c9",
+      "Destination": "Alfa_97:cf:63",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "192.168.43.200 is at a0:20:a6:22:2d:c9"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_196",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 1025.269405,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Espressi_22:2d:c9",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "Who has 192.168.43.200? Tell 192.168.43.186"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_115",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 6954.997434,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "6e:c7:ec:3c:f2:ba",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "Who has 192.168.43.1? Tell 192.168.43.186"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_477",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 8268.541377,
+      "Source": "6e:c7:ec:3c:f2:ba",
+      "Destination": "Alfa_97:cf:63",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "192.168.43.1 is at 6e:c7:ec:3c:f2:ba"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_119",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 5375.81623,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Broadcast",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "Who has 192.168.43.34? Tell 192.168.43.186"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_336",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 9001.673038,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Broadcast",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "192.168.43.1 is at 00:c0:ca:97:cf:63 (duplicate use of 192.168.43.1 detected!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_255",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 935.413538,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Espressi_22:2d:c9",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "Who has 192.168.43.200? Tell 192.168.43.186"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_328",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 5377.635019,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Broadcast",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "Who has 192.168.43.174? Tell 192.168.43.186"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_311",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 7997.950113,
+      "Source": "Espressi_22:2d:c9",
+      "Destination": "Alfa_97:cf:63",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "192.168.43.200 is at a0:20:a6:22:2d:c9"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_100",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 8191.124392,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Broadcast",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "192.168.43.1 is at 00:c0:ca:97:cf:63 (duplicate use of 192.168.43.1 detected!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_378",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 635.894822,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Broadcast",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "Who has 192.168.43.163? Tell 192.168.43.186"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_190",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 10076.37017,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Broadcast",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "192.168.43.1 is at 00:c0:ca:97:cf:63 (duplicate use of 192.168.43.1 detected!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_239",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 9921.643809,
+      "Source": "Espressi_22:2d:c9",
+      "Destination": "Alfa_97:cf:63",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "192.168.43.200 is at a0:20:a6:22:2d:c9"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_288",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 5377.119757,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Broadcast",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "Who has 192.168.43.114? Tell 192.168.43.186"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_72",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 2223.236575,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Espressi_22:2d:c9",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "192.168.43.1 is at 00:c0:ca:97:cf:63"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_416",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 8449.013558,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "6e:c7:ec:3c:f2:ba",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "Who has 192.168.43.1? Tell 192.168.43.186"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_223",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 5363.595397,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Broadcast",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "Who has 192.168.43.7? Tell 192.168.43.186"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_278",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 637.113207,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Broadcast",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "Who has 192.168.43.19? Tell 192.168.43.186"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_366",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 1582.536366,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "6e:c7:ec:3c:f2:ba",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "192.168.43.200 is at 00:c0:ca:97:cf:63"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_249",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 637.926725,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Broadcast",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "Who has 192.168.43.12? Tell 192.168.43.186"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_433",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 5361.749705,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Broadcast",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "Who has 192.168.43.201? Tell 192.168.43.186"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_399",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 9611.062399,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Broadcast",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "192.168.43.1 is at 00:c0:ca:97:cf:63 (duplicate use of 192.168.43.1 detected!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_440",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 1385.973932,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Espressi_22:2d:c9",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "Who has 192.168.43.200? Tell 192.168.43.186"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_89",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 9320.43743,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "6e:c7:ec:3c:f2:ba",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "Who has 192.168.43.1? Tell 192.168.43.186"
+    }
+  },
+  {
+    "id": "ecu_ioht_0_247",
+    "true_class_idx": 0,
+    "true_class": "ARP Spoofing",
+    "features": {
+      "Time": 9923.270575,
+      "Source": "Alfa_97:cf:63",
+      "Destination": "Broadcast",
+      "Protocol": "ARP",
+      "Length": 42,
+      "Info": "192.168.43.1 is at 00:c0:ca:97:cf:63 (duplicate use of 192.168.43.1 detected!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_176",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 8044.520399,
+      "Source": "52.50.150.86",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 1474,
+      "Info": "443  >  58054 [PSH, ACK] Seq=19850 Ack=1530 Win=25088 Len=1408 TSval=1956106720 TSecr=2005147 [TCP segment of a reassembled PDU]"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_441",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 10101.75104,
+      "Source": "192.168.43.200",
+      "Destination": "52.208.217.22",
+      "Protocol": "TCP",
+      "Length": 123,
+      "Info": "[TCP Retransmission] 18702  >  443 [PSH, ACK] Seq=274 Ack=1 Win=4565 Len=69"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_309",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 9561.079702,
+      "Source": "192.168.43.200",
+      "Destination": "52.208.217.22",
+      "Protocol": "TCP",
+      "Length": 60,
+      "Info": "[TCP Retransmission] 30107  >  443 [PSH, ACK] Seq=268 Ack=1276 Win=5840 Len=6"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_338",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 9561.078114,
+      "Source": "192.168.43.200",
+      "Destination": "52.208.217.22",
+      "Protocol": "TCP",
+      "Length": 321,
+      "Info": "[TCP Retransmission] 7054  >  443 [PSH, ACK] Seq=1 Ack=1 Win=4565 Len=267"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_380",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 9155.574455,
+      "Source": "192.168.43.200",
+      "Destination": "52.208.217.22",
+      "Protocol": "TCP",
+      "Length": 395,
+      "Info": "[TCP Retransmission] 12000  >  443 [PSH, ACK] Seq=343 Ack=76 Win=5765 Len=341"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_144",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 8043.19301,
+      "Source": "52.50.150.86",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 1474,
+      "Info": "443  >  58048 [PSH, ACK] Seq=14302 Ack=913 Win=24576 Len=1408 TSval=1956105403 TSecr=2004830 [TCP segment of a reassembled PDU]"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_198",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 9831.414163,
+      "Source": "192.168.43.200",
+      "Destination": "52.208.217.22",
+      "Protocol": "TCP",
+      "Length": 123,
+      "Info": "[TCP Retransmission] 9371  >  443 [PSH, ACK] Seq=274 Ack=1 Win=5840 Len=69"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_13",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 8132.034163,
+      "Source": "34.196.191.3",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 1474,
+      "Info": "443  >  56754 [PSH, ACK] Seq=76711 Ack=2442 Win=26112 Len=1408 TSval=1956194242 TSecr=2027080 [TCP segment of a reassembled PDU]"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_458",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 7976.402233,
+      "Source": "192.168.43.200",
+      "Destination": "52.208.217.22",
+      "Protocol": "TCP",
+      "Length": 395,
+      "Info": "[TCP Retransmission] 6157  >  443 [PSH, ACK] Seq=422 Ack=2771 Win=4490 Len=341"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_421",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 8132.154013,
+      "Source": "34.196.191.3",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 1474,
+      "Info": "443  >  56754 [PSH, ACK] Seq=124583 Ack=2442 Win=26112 Len=1408 TSval=1956194341 TSecr=2027124 [TCP segment of a reassembled PDU]"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_69",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 8143.269499,
+      "Source": "192.168.43.186",
+      "Destination": "13.238.187.36",
+      "Protocol": "TCP",
+      "Length": 97,
+      "Info": "[TCP Retransmission] 53878  >  443 [FIN, PSH, ACK] Seq=9060 Ack=86580 Win=170880 Len=31 TSval=2029932 TSecr=1956201775"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_133",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 9437.353495,
+      "Source": "192.168.43.200",
+      "Destination": "52.208.217.22",
+      "Protocol": "TCP",
+      "Length": 123,
+      "Info": "[TCP Retransmission] 29303  >  443 [PSH, ACK] Seq=274 Ack=1 Win=4565 Len=69"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_305",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 8045.89835,
+      "Source": "52.50.150.86",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 1474,
+      "Info": "443  >  58054 [PSH, ACK] Seq=226826 Ack=1530 Win=25088 Len=1408 TSval=1956108099 TSecr=2005510 [TCP segment of a reassembled PDU]"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_437",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 8131.641155,
+      "Source": "13.32.73.79",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 1474,
+      "Info": "443  >  42398 [PSH, ACK] Seq=2817 Ack=203 Win=24064 Len=1408 TSval=1956193851 TSecr=2027016 [TCP segment of a reassembled PDU]"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_332",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 8596.778761,
+      "Source": "192.168.43.200",
+      "Destination": "52.208.217.22",
+      "Protocol": "TCP",
+      "Length": 395,
+      "Info": "[TCP Retransmission] 8330  >  443 [PSH, ACK] Seq=1 Ack=1 Win=5765 Len=341"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_44",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 8132.303711,
+      "Source": "34.196.191.3",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 1474,
+      "Info": "443  >  56754 [PSH, ACK] Seq=144295 Ack=2442 Win=26112 Len=1408 TSval=1956194513 TSecr=2027164 [TCP segment of a reassembled PDU]"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_74",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 9155.574946,
+      "Source": "192.168.43.200",
+      "Destination": "52.208.217.22",
+      "Protocol": "TCP",
+      "Length": 395,
+      "Info": "[TCP Retransmission] 31907  >  443 [PSH, ACK] Seq=1 Ack=1 Win=4490 Len=341"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_90",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 9347.749925,
+      "Source": "192.168.43.200",
+      "Destination": "52.208.217.22",
+      "Protocol": "TCP",
+      "Length": 395,
+      "Info": "[TCP Retransmission] 30695  >  443 [PSH, ACK] Seq=1 Ack=1 Win=5765 Len=341"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_479",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 8132.038877,
+      "Source": "34.196.191.3",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 1474,
+      "Info": "443  >  56754 [PSH, ACK] Seq=97831 Ack=2442 Win=26112 Len=1408 TSval=1956194242 TSecr=2027080 [TCP segment of a reassembled PDU]"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_153",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 8132.031523,
+      "Source": "34.196.191.3",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 1474,
+      "Info": "443  >  56754 [PSH, ACK] Seq=69671 Ack=2442 Win=26112 Len=1408 TSval=1956194241 TSecr=2027080 [TCP segment of a reassembled PDU]"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_474",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 8143.265371,
+      "Source": "192.168.43.186",
+      "Destination": "157.240.8.35",
+      "Protocol": "TCP",
+      "Length": 97,
+      "Info": "[TCP Retransmission] 52398  >  443 [FIN, PSH, ACK] Seq=864 Ack=3861 Win=43392 Len=31 TSval=2029931 TSecr=1956202117"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_184",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 257.102639,
+      "Source": "192.168.43.186",
+      "Destination": "192.168.43.200",
+      "Protocol": "TCP",
+      "Length": 74,
+      "Info": "35600  >  1 [FIN, PSH, URG] Seq=1 Win=1073725440 Urg=0 Len=0 WS=16384 MSS=265 TSval=4294967295 TSecr=0 SACK_PERM=1"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_216",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 8131.860764,
+      "Source": "34.196.191.3",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 1474,
+      "Info": "443  >  56754 [PSH, ACK] Seq=59815 Ack=2442 Win=26112 Len=1408 TSval=1956194070 TSecr=2027066 [TCP segment of a reassembled PDU]"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_392",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 8131.358577,
+      "Source": "34.196.191.3",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 1474,
+      "Info": "443  >  56754 [PSH, ACK] Seq=8448 Ack=774 Win=24576 Len=1408 TSval=1956193527 TSecr=2026869 [TCP segment of a reassembled PDU]"
+    }
+  },
+  {
+    "id": "ecu_ioht_1_420",
+    "true_class_idx": 1,
+    "true_class": "DoS Attack",
+    "features": {
+      "Time": 8045.913128,
+      "Source": "52.50.150.86",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 1474,
+      "Info": "443  >  58054 [PSH, ACK] Seq=278922 Ack=1530 Win=25088 Len=1408 TSval=1956108100 TSecr=2005510 [TCP segment of a reassembled PDU]"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_6",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 5439.88132,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "850  >  53226 [RST, ACK] Seq=1 Ack=1 Win=5840 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_226",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 8077.362045,
+      "Source": "192.168.43.186",
+      "Destination": "52.50.150.86",
+      "Protocol": "TCP",
+      "Length": 66,
+      "Info": "58060  >  443 [FIN, ACK] Seq=600 Ack=138 Win=30336 Len=0 TSval=2013455 TSecr=1956134619"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_358",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 280.372649,
+      "Source": "192.168.43.1",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "2013  >  60025 [RST, ACK] Seq=1 Ack=1 Win=0 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_204",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 75.113662,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "444  >  43398 [RST, ACK] Seq=1 Ack=1 Win=5840 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_264",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 8051.320311,
+      "Source": "192.168.43.186",
+      "Destination": "52.50.150.86",
+      "Protocol": "TCP",
+      "Length": 66,
+      "Info": "58054  >  443 [FIN, ACK] Seq=1561 Ack=751580 Win=757376 Len=0 TSval=2006944 TSecr=1956113450"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_273",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 287.108212,
+      "Source": "192.168.43.1",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "6007  >  60025 [RST, ACK] Seq=1 Ack=1 Win=0 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_172",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 280.740358,
+      "Source": "192.168.43.1",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "52848  >  60025 [RST, ACK] Seq=1 Ack=1 Win=0 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_181",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 282.737453,
+      "Source": "192.168.43.1",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "1259  >  60025 [RST, ACK] Seq=1 Ack=1 Win=0 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_275",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 5438.905892,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "184  >  13800 [RST, ACK] Seq=1 Ack=1 Win=5840 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_18",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 78.105143,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "1154  >  43399 [RST, ACK] Seq=1 Ack=1 Win=5840 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_199",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 278.476602,
+      "Source": "192.168.43.1",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "6003  >  60025 [RST, ACK] Seq=1 Ack=1 Win=0 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_391",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 273.02189,
+      "Source": "192.168.43.1",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "1723  >  60023 [RST, ACK] Seq=1 Ack=1 Win=0 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_63",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 75.182826,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "1044  >  43398 [RST, ACK] Seq=1 Ack=1 Win=5840 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_56",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 255.946641,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "12174  >  33281 [RST, ACK] Seq=1 Ack=1 Win=5840 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_393",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 253.974128,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "406  >  33282 [RST, ACK] Seq=1 Ack=1 Win=5840 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_459",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 5439.781159,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "751  >  27882 [RST, ACK] Seq=1 Ack=1 Win=5840 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_237",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 277.472639,
+      "Source": "192.168.43.1",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "6100  >  60025 [RST, ACK] Seq=1 Ack=1 Win=0 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_160",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 253.471301,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "32772  >  33281 [RST, ACK] Seq=1 Ack=1 Win=5840 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_88",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 292.042761,
+      "Source": "192.168.43.1",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "1417  >  60024 [RST, ACK] Seq=1 Ack=1 Win=0 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_476",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 15.749344,
+      "Source": "192.168.43.1",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "3659  >  36954 [RST, ACK] Seq=1 Ack=1 Win=0 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_197",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 1.5911,
+      "Source": "192.168.43.1",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "9290  >  36954 [RST, ACK] Seq=1 Ack=1 Win=0 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_42",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 90.283907,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "9535  >  43399 [RST, ACK] Seq=1 Ack=1 Win=5840 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_294",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 76.915333,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "49165  >  43400 [RST, ACK] Seq=1 Ack=1 Win=5840 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_86",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 117.883146,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "5030  >  43401 [RST, ACK] Seq=1 Ack=1 Win=5840 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_2_252",
+    "true_class_idx": 2,
+    "true_class": "Nmap Port Scan",
+    "features": {
+      "Time": 75.296902,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 54,
+      "Info": "691  >  43398 [RST, ACK] Seq=1 Ack=1 Win=5840 Len=0"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_335",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 8135.37407,
+      "Source": "192.168.43.186",
+      "Destination": "104.16.85.20",
+      "Protocol": "TCP",
+      "Length": 66,
+      "Info": "36164  >  443 [ACK] Seq=702 Ack=21464 Win=78336 Len=0 TSval=2027958 TSecr=1956197581"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_94",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 5.937546,
+      "Source": "192.168.43.186",
+      "Destination": "192.168.43.1",
+      "Protocol": "TCP",
+      "Length": 58,
+      "Info": "36955  >  513 [SYN] Seq=0 Win=1024 Len=0 MSS=1460"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_308",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 7976.887189,
+      "Source": "142.250.66.196",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 66,
+      "Info": "443  >  47570 [ACK] Seq=279212 Ack=2517 Win=26112 Len=0 TSval=1956039098 TSecr=1988329"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_171",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 108.270571,
+      "Source": "192.168.43.186",
+      "Destination": "192.168.43.200",
+      "Protocol": "TCP",
+      "Length": 58,
+      "Info": "43399  >  9594 [SYN] Seq=0 Win=1024 Len=0 MSS=1460"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_219",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 8132.22777,
+      "Source": "192.168.43.186",
+      "Destination": "172.217.167.66",
+      "Protocol": "TCP",
+      "Length": 66,
+      "Info": "51246  >  443 [ACK] Seq=809 Ack=18194 Win=69760 Len=0 TSval=2027171 TSecr=1956194431"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_418",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 5.957995,
+      "Source": "192.168.43.186",
+      "Destination": "192.168.43.1",
+      "Protocol": "TCP",
+      "Length": 58,
+      "Info": "36955  >  1700 [SYN] Seq=0 Win=1024 Len=0 MSS=1460"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_129",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 8132.105619,
+      "Source": "13.32.73.42",
+      "Destination": "192.168.43.186",
+      "Protocol": "TLSv1.2",
+      "Length": 1041,
+      "Info": "Application Data"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_284",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 98.346525,
+      "Source": "192.168.43.186",
+      "Destination": "192.168.43.200",
+      "Protocol": "TCP",
+      "Length": 58,
+      "Info": "43399  >  1594 [SYN] Seq=0 Win=1024 Len=0 MSS=1460"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_15",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 8173.249594,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "DNS",
+      "Length": 76,
+      "Info": "Standard query 0x0098 A api.libelium.com"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_34",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 8684.115544,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "DNS",
+      "Length": 76,
+      "Info": "Standard query 0x00b5 A api.libelium.com"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_314",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 7980.291252,
+      "Source": "172.217.25.141",
+      "Destination": "192.168.43.186",
+      "Protocol": "TLSv1.2",
+      "Length": 1474,
+      "Info": "Application Data"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_362",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 119.974591,
+      "Source": "192.168.43.186",
+      "Destination": "192.168.43.200",
+      "Protocol": "TCP",
+      "Length": 58,
+      "Info": "43399  >  1352 [SYN] Seq=0 Win=1024 Len=0 MSS=1460"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_130",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 255.188629,
+      "Source": "192.168.43.186",
+      "Destination": "192.168.43.200",
+      "Protocol": "TCP",
+      "Length": 58,
+      "Info": "33281  >  2001 [SYN] Seq=0 Win=1024 Len=0 MSS=1460"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_370",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 8140.027423,
+      "Source": "74.125.24.155",
+      "Destination": "192.168.43.186",
+      "Protocol": "TCP",
+      "Length": 66,
+      "Info": "443  >  33992 [ACK] Seq=1 Ack=205 Win=24064 Len=0 TSval=1956202239 TSecr=2029112"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_183",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 8135.371091,
+      "Source": "104.16.85.20",
+      "Destination": "192.168.43.186",
+      "Protocol": "TLSv1.2",
+      "Length": 1474,
+      "Info": "Application Data"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_20",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 8048.086285,
+      "Source": "192.168.43.186",
+      "Destination": "172.217.25.141",
+      "Protocol": "TCP",
+      "Length": 66,
+      "Info": "49632  >  443 [ACK] Seq=2970 Ack=1395265 Win=313984 Len=0 TSval=2006136 TSecr=1956110191"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_87",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 7964.055303,
+      "Source": "172.217.167.78",
+      "Destination": "192.168.43.186",
+      "Protocol": "TLSv1.2",
+      "Length": 1474,
+      "Info": "Server Hello"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_47",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 9858.013778,
+      "Source": "192.168.43.200",
+      "Destination": "52.208.217.22",
+      "Protocol": "TLSv1.1",
+      "Length": 395,
+      "Info": "Application Data"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_470",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 1050.390021,
+      "Source": "192.168.43.1",
+      "Destination": "192.168.43.200",
+      "Protocol": "DNS",
+      "Length": 92,
+      "Info": "Standard query response 0x00a2 A api.libelium.com A 52.208.217.22"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_327",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 7987.495663,
+      "Source": "192.168.43.186",
+      "Destination": "172.217.25.141",
+      "Protocol": "TCP",
+      "Length": 66,
+      "Info": "49632  >  443 [ACK] Seq=2383 Ack=1052955 Win=313984 Len=0 TSval=1990988 TSecr=1956049700"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_195",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 7973.611019,
+      "Source": "192.168.43.1",
+      "Destination": "192.168.43.186",
+      "Protocol": "DNS",
+      "Length": 121,
+      "Info": "Standard query response 0x7408 A www.facebook.com CNAME star-mini.c10r.facebook.com A 157.240.8.35"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_253",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 8132.740753,
+      "Source": "192.168.43.186",
+      "Destination": "172.217.167.66",
+      "Protocol": "TCP",
+      "Length": 66,
+      "Info": "51246  >  443 [ACK] Seq=1193 Ack=124766 Win=179200 Len=0 TSval=2027299 TSecr=1956194948"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_432",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 7984.334669,
+      "Source": "192.168.43.186",
+      "Destination": "192.168.43.1",
+      "Protocol": "DNS",
+      "Length": 77,
+      "Info": "Standard query 0xbb28 AAAA fonts.gstatic.com"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_206",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 7984.33487,
+      "Source": "192.168.43.186",
+      "Destination": "172.217.167.99",
+      "Protocol": "TLSv1.2",
+      "Length": 174,
+      "Info": "Application Data"
+    }
+  },
+  {
+    "id": "ecu_ioht_3_157",
+    "true_class_idx": 3,
+    "true_class": "No Attack",
+    "features": {
+      "Time": 282.613749,
+      "Source": "192.168.43.186",
+      "Destination": "192.168.43.1",
+      "Protocol": "TCP",
+      "Length": 58,
+      "Info": "60027  >  9103 [SYN] Seq=0 Win=1024 Len=0 MSS=1460"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_164",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6139.088412,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_429",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6243.532991,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_26",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 7095.954264,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_455",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6695.060422,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_316",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6267.46789,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_334",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 5975.711198,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_189",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6472.999182,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_95",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 7115.848835,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_456",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6782.152206,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_21",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6000.08158,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_462",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 7066.332096,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_347",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6156.302133,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_179",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6247.585864,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_79",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6429.693726,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_71",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 7047.900603,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_285",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6775.72035,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_354",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6638.252394,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_68",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6664.617994,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_40",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6472.875302,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_472",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 7126.303665,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_169",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6326.470121,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_443",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 7027.832564,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_103",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6088.635492,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_445",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 6809.046356,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  },
+  {
+    "id": "ecu_ioht_4_409",
+    "true_class_idx": 4,
+    "true_class": "Smurf Attack",
+    "features": {
+      "Time": 7179.243204,
+      "Source": "192.168.43.200",
+      "Destination": "192.168.43.1",
+      "Protocol": "ICMP",
+      "Length": 42,
+      "Info": "Echo (ping) request  id=0x7ee7, seq=32487/59262, ttl=64 (no response found!)"
+    }
+  }
+]
