@@ -1,5 +1,6 @@
 # IoMT Intrusion Detection using BiGRU / RBWK & RFE-SVM
 
+**Course:** CSE 466  
 An end-to-end implementation and interactive single-page web interface for Internet of Medical Things (IoMT) intrusion detection, following:
 
 > **Reference Paper:** Liu, X., *"Towards advanced AI-based solutions for securing IoMT in smart health information systems,"* *Scientific Reports*, vol. 16, art. 2079, 2026. DOI: `10.1038/s41598-025-31850-0`
@@ -91,6 +92,7 @@ python -m src.train
 python verify_app.py
 ```
 
-## Authors
-- **Faisal Khabir**
-- **Chowdhury Shams Intisar**
+## Course & Group Members
+- **Course:** CSE 466
+- **Faisal Khabir** (ID: `233029812`)
+- **Chowdhury Shams Intisar** (ID: `233030512`)
