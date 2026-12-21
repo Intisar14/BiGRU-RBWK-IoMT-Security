@@ -41,6 +41,21 @@ Measured on the 15% stratified test split after preprocessing (`artifacts/*/summ
 | **WUSTL-EHMS-2020** (Binary) | 84.36% | 85.76% | 82.41% | 84.05% | 0.9386 | 1.264 ms | 269,154 |
 | **ECU-IoHT** (5-Class) | 93.33% | 93.43% | 93.33% | 93.37% | 0.9914 | 0.980 ms | 190,789 |
 
+### Reference Paper vs. Our Model Performance
+
+| Dataset | Model | Accuracy | Precision | Recall | F1-Score | AUC-ROC |
+| --- | --- | --- | --- | --- | --- | --- |
+| **WUSTL-EHMS-2020** | **Reference Paper (BiGRU/RBWK)** | 95.60% | 96.20% | 96.50% | 96.30% | 0.9740 |
+| **WUSTL-EHMS-2020** | **Our Model (BiGRU/RBWK)** | 84.36% | 85.76% | 82.41% | 84.05% | 0.9386 |
+| **ECU-IoHT** | **Reference Paper (BiGRU/RBWK)** | 93.80% | 94.10% | 94.30% | 94.20% | 0.9580 |
+| **ECU-IoHT** | **Our Model (BiGRU/RBWK)** | 93.33% | 93.43% | 93.33% | 93.37% | 0.9914 |
+
+#### Reasons for Performance Differences
+1. **Literal Pipeline Order (`1:1 RUS` Before `85:15` Split) on WUSTL-EHMS-2020:** Following the exact preprocessing order (`Encoding → Median Imputation → 1:1 RUS → Z-Score → 85:15 Split`) removes `12,226` of `14,272` Normal samples prior to splitting, resulting in a `50:50` balanced test set (`614` samples) rather than the original `87.5:12.5` distribution (`2,448` test samples). Although class separation remains strong (**AUC-ROC = 0.9386**), balanced `50:50` test accuracy (`84.36%`) is lower than imbalanced-test accuracy (splitting `85:15` before RUS yielded `94.65%` accuracy).
+2. **Removal of Testbed Identifier & Index Leakage:** Hardware/session identifiers (`SrcMac`, `DstMac`, `Packet_num` in WUSTL-EHMS-2020, where `SrcMac` alone leaks `100%` of labels, and packet row index `No.` in ECU-IoHT) are excluded so the classifier learns real network-flow and patient biometric patterns instead of memorizing lab addresses or packet indices.
+3. **CPU Search Budget & Single-Sample Reshaping:** RBWK optimization was run under a CPU-feasible budget (`pop_size=5, max_iter=4, 5` search epochs; ~`99s` on WUSTL-EHMS-2020 and `34s` on ECU-IoHT) rather than the paper's `36.8 min` search, with fixed `dropout = 0.5` and per-sample feature reshaping (`4×10` / `3×2`) to support single-row real-time predictions in the web UI.
+4. **Close Alignment on ECU-IoHT:** On `ECU-IoHT`, our model closely matches the reference study (`93.33%` vs. `93.80%` accuracy; `93.37%` vs. `94.20%` F1-score) while achieving `0.9914` AUC-ROC.
+
 ### Evaluated Benchmarks Included in `src/train.py`
 - **ML/DL Baselines**: `Random Forest`, `LSTM`, `1D-CNN`, `Autoencoder`, `CNN-LSTM Hybrid`
 - **Metaheuristic Optimizers on BiGRU**: `RBWK` vs. `PSO`, `GA`, `GWO`, `WOA`, `HHO`, and `MPA`
@@ -98,5 +113,5 @@ python verify_app.py
 
 ## Course & Group Members
 - **Course:** CSE 466
-- **Faisal Khabir** (ID: `233029812`)
-- **Chowdhury Shams Intisar** (ID: `233030512`)
+- **Faisal Khabir**
+- **Chowdhury Shams Intisar**
