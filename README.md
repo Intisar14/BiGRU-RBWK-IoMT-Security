@@ -100,7 +100,7 @@ python -m uvicorn app:app --host 127.0.0.1 --port 8000
 Open **`http://127.0.0.1:8000`** in your browser to:
 - Switch between **WUSTL-EHMS-2020 (Binary)** and **ECU-IoHT (5-Class)**.
 - Enter or edit key input features (or load a held-out test sample) and click **Predict** to view the predicted class, confidence, and per-class probability bars.
-- View evaluation metrics (`Accuracy`, `Precision`, `Recall`, `F1-Score`, `AUC-ROC`), the confusion matrix, and the baseline model comparison table.
+- View evaluation metrics (`Accuracy`, `Precision`, `Recall`, `F1-Score`, `AUC-ROC`) and the confusion matrix.
 
 ### 3. Re-Train & Verify (Optional)
 ```bash

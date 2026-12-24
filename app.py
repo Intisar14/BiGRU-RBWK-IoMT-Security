@@ -78,18 +78,17 @@ def home() -> FileResponse:
 
 @app.get("/api/overview")
 def overview() -> Dict[str, Any]:
-    """Return evaluation metrics, confusion matrices, baselines, and feature metadata."""
+    """Return evaluation metrics, confusion matrix, and feature metadata for both datasets."""
     datasets = {}
     for key in ("wustl_ehms", "ecu_ioht"):
         bundle = load_model_bundle(key)
         s = bundle["summary"]
-        # Pick top 10 key features for the form (all 6 for ECU-IoHT)
+        # Pick the top 10 most important features for the UI form (all 6 for ECU-IoHT)
         key_features = [f["name"] for f in s["ranked_features"][:10]]
         datasets[key] = {
             "dataset_key": key,
             "class_names": s["class_names"],
             "metrics": s["metrics"],
-            "baselines": s["baselines"],
             "test_counts": s["test_counts"],
             "key_features": key_features,
             "feature_stats": s["feature_stats"],
