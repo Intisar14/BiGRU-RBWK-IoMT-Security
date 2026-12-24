@@ -1,4 +1,4 @@
-"""End-to-end verification script for the IoMT BiGRU/RBWK FastAPI server and SPA."""
+"""End-to-end verification script for the simplified IoMT BiGRU/RBWK FastAPI server and UI."""
 
 import json
 import subprocess
@@ -18,7 +18,7 @@ def main() -> None:
             try:
                 r = urllib.request.urlopen("http://127.0.0.1:8011/", timeout=2)
                 html = r.read().decode("utf-8")
-                assert r.status == 200 and "BiGRU / RBWK" in html
+                assert r.status == 200 and "IoMT Intrusion Detection" in html
                 print(f"GET / -> {r.status} ({len(html)} bytes)")
                 break
             except Exception:
@@ -33,7 +33,7 @@ def main() -> None:
             samples = json.loads(
                 urllib.request.urlopen(f"http://127.0.0.1:8011/api/samples/{ds}").read().decode()
             )["samples"]
-            print(f"\n{ds}: {len(samples)} sample bank rows")
+            print(f"\n{ds}: {len(samples)} test samples, key_features={ov['datasets'][ds]['key_features']}")
             seen = set()
             for s in samples:
                 tc = s["true_class"]
@@ -42,24 +42,14 @@ def main() -> None:
                 seen.add(tc)
                 req = urllib.request.Request(
                     "http://127.0.0.1:8011/api/predict",
-                    data=json.dumps({"dataset_key": ds, "features": s["features"], "threshold": 0.5}).encode(),
+                    data=json.dumps({"dataset_key": ds, "features": s["features"]}).encode(),
                     headers={"Content-Type": "application/json"},
                 )
                 pred = json.loads(urllib.request.urlopen(req).read().decode())
                 print(
                     f"  true={tc:16s} -> pred={pred['predicted_class']:16s} "
-                    f"(conf={pred['confidence']:.4f}, latency={pred['latency_ms']:.2f}ms, seq={pred['sequence_shape']})"
+                    f"(conf={pred['confidence']:.4f}, latency={pred['latency_ms']:.2f}ms)"
                 )
-
-            batch_req = urllib.request.Request(
-                "http://127.0.0.1:8011/api/predict_batch",
-                data=json.dumps({"dataset_key": ds, "rows": [s["features"] for s in samples[:5]], "threshold": 0.5}).encode(),
-                headers={"Content-Type": "application/json"},
-            )
-            batch_out = json.loads(urllib.request.urlopen(batch_req).read().decode())
-            print(
-                f"  batch(5) -> total={batch_out['total_latency_ms']:.2f}ms, dist={batch_out['class_distribution']}"
-            )
     finally:
         proc.terminate()
         proc.wait(timeout=5)

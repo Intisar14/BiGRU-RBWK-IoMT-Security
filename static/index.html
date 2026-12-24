@@ -3,1194 +3,420 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BiGRU/RBWK · IoMT Intrusion Detection Interface</title>
+  <title>IoMT Intrusion Detection · BiGRU / RBWK</title>
   <style>
     :root {
-      --bg: #0b111e;
-      --surface: #111a2e;
-      --surface-2: #17233d;
-      --border: #243356;
-      --text: #e6edf7;
-      --muted: #8ea0c2;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --ok: #10b981;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --radius: 12px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --border: #dce2ec;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --ok: #16a34a;
+      --danger: #dc2626;
     }
-
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: var(--sans);
-      background: radial-gradient(circle at top right, #14223d 0%, var(--bg) 55%);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.5;
     }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 48px; }
 
-    .container {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 20px 24px 60px;
-    }
-
+    /* Header */
     header {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
       margin-bottom: 20px;
     }
+    h1 { margin: 0; font-size: 1.45rem; }
+    .subtitle { margin: 2px 0 0; color: var(--muted); font-size: 0.9rem; }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.45rem;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .dataset-switch {
-      display: flex;
-      background: var(--surface);
-      padding: 4px;
-      border-radius: 10px;
+    .ds-buttons { display: flex; gap: 8px; }
+    .ds-btn {
+      padding: 8px 16px;
       border: 1px solid var(--border);
-      gap: 4px;
-    }
-    .dataset-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 9px 16px;
-      border-radius: 7px;
+      background: var(--card);
+      border-radius: 8px;
       font-weight: 600;
-      font-size: 0.86rem;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-    .dataset-btn.active {
-      background: linear-gradient(135deg, #0284c7, #4f46e5);
+    .ds-btn.active {
+      background: var(--primary);
       color: #fff;
-      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.25);
+      border-color: var(--primary);
     }
 
-    .kpi-grid {
+    /* Metric cards */
+    .metrics-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
-    .kpi-card {
-      background: var(--surface);
+    .metric-card {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 13px 15px;
+      border-radius: 10px;
+      padding: 14px 16px;
     }
-    .kpi-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .kpi-value {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-top: 3px;
-      font-family: var(--mono);
-    }
+    .metric-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; }
+    .metric-value { font-size: 1.4rem; font-weight: 700; margin-top: 4px; }
 
-    .main-grid {
+    /* Two-column layout */
+    .grid-2 {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
-      gap: 20px;
-      align-items: start;
-      margin-bottom: 28px;
+      gap: 18px;
+      margin-bottom: 20px;
     }
-    @media (max-width: 1024px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 850px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .card {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 10px;
       padding: 18px 20px;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
     }
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .card-title {
-      font-size: 1.02rem;
-      font-weight: 700;
-      margin: 0;
-    }
-    .card-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
+    .card h2 { margin: 0 0 6px; font-size: 1.08rem; }
+    .hint { margin: 0 0 14px; font-size: 0.84rem; color: var(--muted); }
 
+    /* Sample toolbar & inputs */
     .toolbar {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
+      flex-wrap: wrap;
       align-items: center;
-      background: var(--surface-2);
-      padding: 10px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
       margin-bottom: 14px;
-    }
-    select, input, textarea {
-      background: var(--bg);
-      color: var(--text);
+      padding: 10px;
+      background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 7px 10px;
-      font-size: 0.86rem;
-      font-family: inherit;
+      border-radius: 8px;
     }
-    select:focus, input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
+    select, input {
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+      background: #fff;
     }
     .btn {
+      padding: 7px 14px;
       border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 7px 13px;
-      border-radius: 7px;
-      font-weight: 600;
-      font-size: 0.84rem;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .btn:hover { border-color: var(--accent); color: #fff; }
-    .btn-primary {
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      border: none;
-      color: #fff;
-      padding: 9px 18px;
-    }
-    .btn-primary:hover { filter: brightness(1.08); }
-
-    .tabs {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-    }
-    .tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 6px 12px;
+      background: #fff;
       border-radius: 6px;
       font-weight: 600;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       cursor: pointer;
     }
-    .tab-btn.active {
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
-    .feature-grid {
+    .inputs-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
       gap: 10px;
-      max-height: 410px;
-      overflow-y: auto;
-      padding-right: 4px;
+      margin-bottom: 14px;
     }
-    .feat-field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 8px 10px;
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+
+    /* Prediction result */
+    .result-box {
+      padding: 16px;
       border-radius: 8px;
-    }
-    .feat-field.is-top {
-      border-color: rgba(56, 189, 248, 0.45);
-    }
-    .feat-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.77rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .feat-rank {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--accent);
-    }
-    .feat-field input, .feat-field select {
-      width: 100%;
-      padding: 5px 8px;
-      font-size: 0.82rem;
-      font-family: var(--mono);
-    }
-
-    .verdict-box {
-      border-radius: 10px;
-      padding: 16px 18px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      border: 2px solid var(--border);
       margin-bottom: 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
     }
-    .verdict-box.normal {
-      border-color: rgba(16, 185, 129, 0.55);
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(17, 26, 46, 0.9));
-    }
-    .verdict-box.attack {
-      border-color: rgba(239, 68, 68, 0.6);
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(17, 26, 46, 0.9));
-    }
-    .verdict-title {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-    }
-    .verdict-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-    .conf-pill {
-      text-align: right;
-      font-family: var(--mono);
-    }
-    .conf-num {
-      font-size: 1.6rem;
-      font-weight: 800;
-    }
+    .result-box.normal { border-color: var(--ok); background: #f0fdf4; }
+    .result-box.attack { border-color: var(--danger); background: #fef2f2; }
+    .pred-title { font-size: 1.4rem; font-weight: 800; }
+    .pred-conf { font-size: 1.35rem; font-weight: 700; text-align: right; }
 
-    .prob-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      margin-bottom: 16px;
-    }
     .prob-row {
       display: grid;
-      grid-template-columns: 140px 1fr 64px;
+      grid-template-columns: 130px 1fr 60px;
       gap: 10px;
       align-items: center;
-      font-size: 0.84rem;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
     }
-    .prob-track {
-      height: 10px;
-      background: var(--bg);
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-    .prob-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
+    .bar-bg { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
 
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
-    th, td {
-      padding: 8px 10px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-    th {
-      background: var(--surface-2);
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.76rem;
-      text-transform: uppercase;
-    }
-    tr:last-child td { border-bottom: none; }
-    .mono { font-family: var(--mono); }
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f8fafc; font-size: 0.78rem; text-transform: uppercase; color: var(--muted); }
+    .highlight { background: #eff6ff; font-weight: 700; }
 
-    .section-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      margin: 26px 0 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pipeline-steps {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-    .step-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-    .step-num {
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .step-name {
-      font-weight: 700;
-      font-size: 0.88rem;
-      margin: 3px 0;
-    }
-    .step-desc {
-      font-size: 0.77rem;
-      color: var(--muted);
-    }
-
-    .analytics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-      gap: 18px;
-      margin-bottom: 22px;
-    }
-
-    .cm-grid {
-      display: grid;
-      gap: 4px;
-      margin-top: 10px;
-    }
-    .cm-cell {
-      padding: 10px 6px;
-      border-radius: 6px;
-      text-align: center;
-      font-family: var(--mono);
-      font-size: 0.82rem;
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-    .cm-header {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
-      text-align: center;
-      padding: 4px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .alert-chip {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      margin: 2px;
-      background: rgba(245, 158, 11, 0.16);
-      color: var(--warn);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-    }
-    .ok-chip {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      background: rgba(16, 185, 129, 0.16);
-      color: var(--ok);
-      border: 1px solid rgba(16, 185, 129, 0.4);
-    }
-    .danger-chip {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      background: rgba(239, 68, 68, 0.16);
-      color: var(--danger);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-    }
-
-    svg.chart {
-      width: 100%;
-      height: 230px;
-      display: block;
-    }
+    .cm-table td, .cm-table th { text-align: center; border: 1px solid var(--border); }
+    .cm-diag { background: #dcfce7; font-weight: 700; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="brand">
-        <h1>BiGRU / RBWK IoMT Intrusion Detection <span class="badge">Live Model Interface</span></h1>
-        <p>Full Paper Pipeline: Label Encoding → Median Imputation → RUS → Z-Score (θ=3) → RFE-SVM → RBWK-Optimized BiGRU</p>
+      <div>
+        <h1>IoMT Intrusion Detection (BiGRU / RBWK)</h1>
+        <p class="subtitle">CSE 466 Project · Live prediction &amp; evaluation metrics</p>
       </div>
-      <div class="dataset-switch">
-        <button class="dataset-btn active" data-ds="wustl_ehms" onclick="switchDataset('wustl_ehms')">WUSTL-EHMS-2020 (Binary)</button>
-        <button class="dataset-btn" data-ds="ecu_ioht" onclick="switchDataset('ecu_ioht')">ECU-IoHT (5-Class)</button>
+      <div class="ds-buttons">
+        <button class="ds-btn active" id="btn-wustl_ehms" onclick="selectDataset('wustl_ehms')">WUSTL-EHMS-2020 (Binary)</button>
+        <button class="ds-btn" id="btn-ecu_ioht" onclick="selectDataset('ecu_ioht')">ECU-IoHT (5-Class)</button>
       </div>
     </header>
 
-    <div class="kpi-grid" id="kpiGrid"></div>
+    <!-- 1. Model Evaluation Metrics -->
+    <div class="metrics-row" id="metricsRow"></div>
 
-    <div class="main-grid">
-      <!-- Left: Inputs -->
+    <!-- 2. User Inputs & Live Prediction Output -->
+    <div class="grid-2">
       <div class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Input Telemetry & Network Packet Features</h2>
-            <div class="card-sub" id="inputSub">Load a real test sample or adjust feature values below to run live BiGRU/RBWK inference.</div>
-          </div>
-          <button class="btn btn-primary" onclick="runPrediction()">Run Prediction</button>
-        </div>
+        <h2>User Inputs</h2>
+        <p class="hint" id="inputHint">Edit key features below or load a real test sample (remaining features auto-fill).</p>
 
         <div class="toolbar">
-          <span class="card-sub">Load Test Sample:</span>
-          <select id="sampleClassFilter" onchange="populateSampleDropdown()"></select>
-          <select id="samplePicker" style="max-width: 210px;" onchange="loadSelectedSample()"></select>
-          <button class="btn" onclick="loadRandomSample()">Random Sample</button>
+          <select id="sampleSelect" onchange="loadSample()" style="max-width: 240px;"></select>
           <button class="btn" onclick="resetDefaults()">Reset Defaults</button>
-          <span id="groundTruthBadge"></span>
+          <button class="btn btn-primary" onclick="runPrediction()">Predict</button>
         </div>
 
-        <div class="tabs">
-          <button class="tab-btn active" data-tab="form" onclick="switchInputTab('form')">Interactive Feature Form</button>
-          <button class="tab-btn" data-tab="json" onclick="switchInputTab('json')">JSON / CSV Row</button>
-          <button class="tab-btn" data-tab="batch" onclick="switchInputTab('batch')">Batch Inference</button>
-        </div>
-
-        <div id="tab-form">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:12px; flex-wrap:wrap;">
-            <span class="card-sub" id="featureFilterLabel">Showing RFE-SVM Selected Features (blue border = top ranked)</span>
-            <div id="thresholdControl" style="display:flex; align-items:center; gap:8px;">
-              <label for="thresholdSlider" class="card-sub">Decision Threshold:</label>
-              <input id="thresholdSlider" type="range" min="0.05" max="0.95" step="0.05" value="0.50" oninput="onThresholdChange(this.value)" />
-              <span id="thresholdVal" class="mono" style="font-size:0.84rem;">0.50</span>
-            </div>
-          </div>
-          <div class="feature-grid" id="featureGrid"></div>
-        </div>
-
-        <div id="tab-json" style="display:none;">
-          <p class="card-sub" style="margin-top:0;">Edit the raw JSON feature object below and click <b>Predict from JSON</b>.</p>
-          <textarea id="jsonInput" rows="13" style="width:100%; font-family:var(--mono); font-size:0.8rem;"></textarea>
-          <div style="margin-top:10px; display:flex; gap:8px;">
-            <button class="btn btn-primary" onclick="predictFromJson()">Predict from JSON</button>
-            <button class="btn" onclick="syncFormToJson()">Sync from Form</button>
-          </div>
-        </div>
-
-        <div id="tab-batch" style="display:none;">
-          <p class="card-sub" style="margin-top:0;">Paste CSV rows (with header) or upload a CSV file to classify multiple samples at once.</p>
-          <input type="file" id="csvFileInput" accept=".csv" onchange="loadCsvFile(event)" style="margin-bottom:8px;" />
-          <textarea id="batchCsvInput" rows="8" style="width:100%; font-family:var(--mono); font-size:0.78rem;" placeholder="Paste CSV with header row..."></textarea>
-          <div style="margin-top:10px; display:flex; gap:8px;">
-            <button class="btn btn-primary" onclick="runBatchPrediction()">Run Batch Inference</button>
-            <button class="btn" onclick="populateBatchExample()">Fill 5 Test Samples</button>
-          </div>
-          <div id="batchResults" style="margin-top:14px;"></div>
-        </div>
+        <div class="inputs-grid" id="inputsGrid"></div>
       </div>
 
-      <!-- Right: Live Model Output -->
       <div class="card">
-        <div class="card-header">
+        <h2>Prediction Output</h2>
+        <p class="hint" id="truthText">Model prediction for the current input values.</p>
+
+        <div class="result-box" id="resultBox">
           <div>
-            <h2 class="card-title">BiGRU / RBWK Model Output</h2>
-            <div class="card-sub">Real-time inference output after preprocessing & RFE-SVM projection</div>
+            <div style="font-size:0.78rem; color:var(--muted);">PREDICTED CLASS</div>
+            <div class="pred-title" id="predLabel">—</div>
           </div>
-          <span class="mono card-sub" id="latencyBadge">— ms</span>
-        </div>
-
-        <div class="verdict-box" id="verdictBox">
           <div>
-            <div class="card-sub">Predicted Classification</div>
-            <div class="verdict-title" id="verdictLabel">Loading...</div>
-            <div class="verdict-sub" id="verdictMeta">Awaiting inference</div>
-          </div>
-          <div class="conf-pill">
-            <div class="card-sub">Confidence</div>
-            <div class="conf-num" id="verdictConf">—</div>
+            <div style="font-size:0.78rem; color:var(--muted); text-align:right;">CONFIDENCE</div>
+            <div class="pred-conf" id="predConf">—</div>
           </div>
         </div>
 
-        <div style="margin-bottom:14px;">
-          <div class="card-sub" style="margin-bottom:6px; font-weight:600;">Class Probability Distribution</div>
-          <div class="prob-list" id="probList"></div>
-        </div>
-
-        <div style="margin-bottom:14px;" id="outlierSection">
-          <div class="card-sub" style="margin-bottom:4px; font-weight:600;">Z-Score Outlier Guard (θ = 3.0)</div>
-          <div id="outlierBadges"><span class="ok-chip">No input features exceeded |z| &gt; 3</span></div>
-        </div>
-
-        <div>
-          <div class="card-sub" style="margin-bottom:6px; font-weight:600;">Top RFE-SVM Selected Feature Inspection</div>
-          <div class="table-wrap" style="max-height:260px; overflow-y:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Feature</th>
-                  <th>Input</th>
-                  <th>Z-Score</th>
-                  <th>|w_j|</th>
-                </tr>
-              </thead>
-              <tbody id="topFeatBody"></tbody>
-            </table>
-          </div>
-        </div>
+        <div id="probBars"></div>
+        <div id="latencyInfo" style="margin-top:12px; font-size:0.82rem; color:var(--muted);"></div>
       </div>
     </div>
 
-    <div class="section-title">Methodology Pipeline & Dataset Telemetry</div>
-    <div class="pipeline-steps" id="pipelineSteps"></div>
-
-    <div class="analytics-grid">
+    <!-- 3. Confusion Matrix & Model Comparison -->
+    <div class="grid-2">
       <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Confusion Matrix (15% Held-Out Test Set)</h3>
-          <span class="card-sub" id="cmSubtitle"></span>
-        </div>
-        <div id="confusionMatrixContainer"></div>
+        <h2>Confusion Matrix (15% Test Split)</h2>
+        <p class="hint" id="cmInfo"></p>
+        <div id="cmWrap"></div>
       </div>
 
       <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">ROC Sensitivity Across Thresholds (Fig. 8)</h3>
-          <span class="card-sub" id="aucSubtitle"></span>
-        </div>
-        <svg class="chart" id="rocChart" viewBox="0 0 440 220"></svg>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">RBWK Optimization & Training Convergence</h3>
-          <span class="card-sub" id="rbwkSubtitle"></span>
-        </div>
-        <svg class="chart" id="convChart" viewBox="0 0 440 220"></svg>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Top RFE-SVM Selected Features</h3>
-          <span class="card-sub" id="fsiSubtitle"></span>
-        </div>
-        <svg class="chart" id="featChart" viewBox="0 0 440 220"></svg>
-      </div>
-    </div>
-
-    <div class="analytics-grid">
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Model Benchmark Comparison (Same Split)</h3>
-          <span class="card-sub">BiGRU/RBWK vs Random Forest, LSTM, CNN, Autoencoder, CNN-LSTM</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Method</th>
-                <th>Accuracy</th>
-                <th>Precision</th>
-                <th>Recall</th>
-                <th>F1-Score</th>
-                <th>AUC-ROC</th>
-              </tr>
-            </thead>
-            <tbody id="baselineBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Adversarial Robustness (Table 13) & Optimal Hyperparameters</h3>
-          <span class="card-sub">FGSM (ε=0.05) and PGD (ε=0.10) evasion resistance</span>
-        </div>
-        <div id="advAndHpContainer"></div>
-      </div>
-    </div>
-
-    <div class="analytics-grid">
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Metaheuristic Optimizer Comparison (Step 11)</h3>
-          <span class="card-sub">BiGRU tuned with RBWK vs PSO, GA, GWO, WOA, HHO, and MPA</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Method</th>
-                <th>Accuracy</th>
-                <th>F1-Score</th>
-                <th>AUC-ROC</th>
-                <th>Tuning Time</th>
-              </tr>
-            </thead>
-            <tbody id="metaBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <h3 class="card-title">Statistical Significance Tests (10 Runs)</h3>
-          <span class="card-sub">Paired t-test and Wilcoxon signed-rank test vs baselines</span>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Comparison</th>
-                <th>RBWK Mean</th>
-                <th>Base Mean</th>
-                <th>t-stat (p)</th>
-                <th>Wilcoxon W (p)</th>
-              </tr>
-            </thead>
-            <tbody id="statBody"></tbody>
-          </table>
-        </div>
+        <h2>Model Comparison (Same Test Split)</h2>
+        <p class="hint">BiGRU/RBWK vs. baseline ML &amp; DL models</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Accuracy</th>
+              <th>Precision</th>
+              <th>Recall</th>
+              <th>F1-Score</th>
+              <th>AUC-ROC</th>
+            </tr>
+          </thead>
+          <tbody id="baselineBody"></tbody>
+        </table>
       </div>
     </div>
   </div>
 
   <script>
-    let overviewData = {};
-    let currentDs = "wustl_ehms";
-    let currentSamples = [];
-    let currentSampleTruth = null;
-    let currentFormState = {};
+    let allDatasets = {};
+    let currentKey = "wustl_ehms";
+    let samples = [];
+    let currentFeatures = {};
+    let trueLabel = null;
 
+    // Load dataset metadata & metrics on page startup
     async function init() {
       const res = await fetch("/api/overview");
-      const json = await res.json();
-      overviewData = json.datasets || {};
-      if (!overviewData[currentDs]) {
-        currentDs = Object.keys(overviewData)[0];
-      }
-      await switchDataset(currentDs);
+      const data = await res.json();
+      allDatasets = data.datasets;
+      await selectDataset("wustl_ehms");
     }
 
-    async function switchDataset(dsKey) {
-      currentDs = dsKey;
-      document.querySelectorAll(".dataset-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.ds === dsKey);
-      });
+    // Switch between WUSTL-EHMS-2020 and ECU-IoHT
+    async function selectDataset(key) {
+      currentKey = key;
+      document.querySelectorAll(".ds-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("btn-" + key).classList.add("active");
 
-      const summary = overviewData[dsKey];
-      if (!summary) return;
+      const ds = allDatasets[key];
+      const sRes = await fetch(`/api/samples/${key}`);
+      samples = (await sRes.json()).samples;
 
-      // Load test samples
-      const sRes = await fetch(`/api/samples/${dsKey}`);
-      const sJson = await sRes.json();
-      currentSamples = sJson.samples || [];
+      renderMetrics(ds.metrics);
+      renderConfusionMatrix(ds);
+      renderBaselines(ds.baselines);
+      populateSampleDropdown();
 
-      renderKPIs(summary);
-      renderSampleControls(summary);
-      renderPipelineSteps(summary);
-      renderConfusionMatrix(summary);
-      renderRocChart(summary);
-      renderConvChart(summary);
-      renderFeatChart(summary);
-      renderBaselines(summary);
-      renderAdvAndHp(summary);
-      renderMetaAndStats(summary);
-
-      // Show threshold slider only for binary dataset
-      document.getElementById("thresholdControl").style.display =
-        summary.class_names.length === 2 ? "flex" : "none";
-
-      // Load first sample or defaults
-      if (currentSamples.length > 0) {
-        // Pick an attack sample by default if available to show interesting output, or first
-        const preferred = currentSamples.find(s => s.true_class !== "Normal" && s.true_class !== "No Attack") || currentSamples[0];
-        document.getElementById("sampleClassFilter").value = "ALL";
-        populateSampleDropdown();
-        document.getElementById("samplePicker").value = preferred.id;
-        loadSelectedSample();
-      } else {
-        resetDefaults();
-      }
+      // Load the first attack sample if present so user sees a clear demo
+      const demo = samples.find(s => s.true_class !== "Normal" && s.true_class !== "No Attack") || samples[0];
+      document.getElementById("sampleSelect").value = demo.id;
+      loadSample();
     }
 
-    function renderKPIs(s) {
-      const m = s.metrics;
-      const items = [
-        { label: "Test Accuracy", val: (m.accuracy * 100).toFixed(2) + "%" },
-        { label: "Precision", val: (m.precision * 100).toFixed(2) + "%" },
-        { label: "Recall", val: (m.recall * 100).toFixed(2) + "%" },
-        { label: "F1-Score", val: (m.f1 * 100).toFixed(2) + "%" },
-        { label: "AUC-ROC", val: m.auc_roc.toFixed(4) },
-        { label: "Inference Latency", val: s.inference_latency_ms.toFixed(2) + " ms" },
-        { label: "RFE-SVM Features", val: `${s.num_selected_features} / ${s.num_raw_features}` },
-        { label: "Model Params", val: s.trainable_params.toLocaleString() }
+    function renderMetrics(m) {
+      const cards = [
+        ["Accuracy", (m.accuracy * 100).toFixed(2) + "%"],
+        ["Precision", (m.precision * 100).toFixed(2) + "%"],
+        ["Recall", (m.recall * 100).toFixed(2) + "%"],
+        ["F1-Score", (m.f1 * 100).toFixed(2) + "%"],
+        ["AUC-ROC", m.auc_roc.toFixed(4)],
       ];
-      document.getElementById("kpiGrid").innerHTML = items.map(it => `
-        <div class="kpi-card">
-          <div class="kpi-label">${it.label}</div>
-          <div class="kpi-value">${it.val}</div>
+      document.getElementById("metricsRow").innerHTML = cards.map(([label, val]) => `
+        <div class="metric-card">
+          <div class="metric-label">${label}</div>
+          <div class="metric-value">${val}</div>
         </div>
       `).join("");
-    }
-
-    function renderSampleControls(s) {
-      const filterEl = document.getElementById("sampleClassFilter");
-      filterEl.innerHTML = `<option value="ALL">All Classes (${currentSamples.length})</option>` +
-        s.class_names.map(c => `<option value="${c}">${c}</option>`).join("");
-      populateSampleDropdown();
     }
 
     function populateSampleDropdown() {
-      const cls = document.getElementById("sampleClassFilter").value;
-      const picker = document.getElementById("samplePicker");
-      const filtered = cls === "ALL" ? currentSamples : currentSamples.filter(s => s.true_class === cls);
-      picker.innerHTML = filtered.map((s, idx) =>
-        `<option value="${s.id}">#${idx + 1} · ${s.true_class}</option>`
+      const sel = document.getElementById("sampleSelect");
+      sel.innerHTML = samples.map((s, i) =>
+        `<option value="${s.id}">Sample #${i + 1} (${s.true_class})</option>`
       ).join("");
     }
 
-    function loadSelectedSample() {
-      const id = document.getElementById("samplePicker").value;
-      const found = currentSamples.find(s => s.id === id);
+    function loadSample() {
+      const id = document.getElementById("sampleSelect").value;
+      const found = samples.find(s => s.id === id);
       if (!found) return;
-      currentSampleTruth = found.true_class;
-      currentFormState = { ...found.features };
-      document.getElementById("groundTruthBadge").innerHTML =
-        `<span class="badge">True Label: ${found.true_class}</span>`;
-      renderFeatureForm();
-      syncFormToJson();
+      currentFeatures = { ...found.features };
+      trueLabel = found.true_class;
+      renderInputs();
       runPrediction();
-    }
-
-    function loadRandomSample() {
-      const cls = document.getElementById("sampleClassFilter").value;
-      const pool = cls === "ALL" ? currentSamples : currentSamples.filter(s => s.true_class === cls);
-      if (!pool.length) return;
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      document.getElementById("samplePicker").value = pick.id;
-      loadSelectedSample();
     }
 
     function resetDefaults() {
-      const s = overviewData[currentDs];
-      currentSampleTruth = null;
-      currentFormState = { ...s.feature_defaults };
-      document.getElementById("groundTruthBadge").innerHTML = `<span class="card-sub">Custom Input</span>`;
-      renderFeatureForm();
-      syncFormToJson();
+      const ds = allDatasets[currentKey];
+      currentFeatures = { ...ds.feature_defaults };
+      trueLabel = null;
+      renderInputs();
       runPrediction();
     }
 
-    function renderFeatureForm() {
-      const s = overviewData[currentDs];
-      const grid = document.getElementById("featureGrid");
-      const ranked = s.ranked_features;
+    function renderInputs() {
+      const ds = allDatasets[currentKey];
+      document.getElementById("inputsGrid").innerHTML = ds.key_features.map(name => {
+        const stat = ds.feature_stats[name] || {};
+        const val = currentFeatures[name] ?? "";
 
-      grid.innerHTML = ranked.map((rf, idx) => {
-        const stat = s.feature_stats[rf.name] || {};
-        const val = currentFormState[rf.name] ?? "";
-        const topClass = rf.selected ? "is-top" : "";
-        let inputHtml = "";
-        if (stat.type === "categorical" && stat.options && stat.options.length <= 25 && stat.nunique <= 25) {
+        if (stat.type === "categorical" && stat.options && stat.nunique <= 25) {
           const opts = stat.options.includes(String(val)) ? stat.options : [String(val), ...stat.options];
-          inputHtml = `<select data-feat="${rf.name}" onchange="onFieldEdit('${rf.name}', this.value)">
-            ${opts.map(o => `<option value="${escapeHtml(o)}" ${String(o) === String(val) ? "selected" : ""}>${escapeHtml(o)}</option>`).join("")}
-          </select>`;
-        } else {
-          const inputType = stat.type === "numeric" ? "number" : "text";
-          inputHtml = `<input type="${inputType}" step="any" value="${escapeHtml(String(val))}"
-            onchange="onFieldEdit('${rf.name}', this.value)" />`;
+          return `
+            <div class="field">
+              <label>${name}</label>
+              <select onchange="updateField('${name}', this.value)">
+                ${opts.map(o => `<option value="${esc(o)}" ${String(o) === String(val) ? "selected" : ""}>${esc(o)}</option>`).join("")}
+              </select>
+            </div>`;
         }
         return `
-          <div class="feat-field ${topClass}">
-            <div class="feat-label">
-              <span title="${rf.name}">${rf.name}</span>
-              <span class="feat-rank">${rf.selected ? "#" + (idx + 1) : "drop"}</span>
-            </div>
-            ${inputHtml}
-          </div>
-        `;
+          <div class="field">
+            <label>${name}</label>
+            <input type="${stat.type === 'numeric' ? 'number' : 'text'}" step="any"
+                   value="${esc(String(val))}" onchange="updateField('${name}', this.value)" />
+          </div>`;
       }).join("");
     }
 
-    function onFieldEdit(name, val) {
-      const s = overviewData[currentDs];
-      const stat = s.feature_stats[name];
-      if (stat && stat.type === "numeric" && val !== "") {
-        currentFormState[name] = Number(val);
-      } else {
-        currentFormState[name] = val;
-      }
-      currentSampleTruth = null;
-      document.getElementById("groundTruthBadge").innerHTML = `<span class="card-sub">Edited Input</span>`;
-      syncFormToJson();
-    }
-
-    function onThresholdChange(val) {
-      document.getElementById("thresholdVal").textContent = Number(val).toFixed(2);
-      runPrediction();
-    }
-
-    function syncFormToJson() {
-      document.getElementById("jsonInput").value = JSON.stringify(currentFormState, null, 2);
-    }
-
-    function switchInputTab(tab) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      ["form", "json", "batch"].forEach(t => {
-        document.getElementById("tab-" + t).style.display = t === tab ? "block" : "none";
-      });
+    function updateField(name, val) {
+      const stat = allDatasets[currentKey].feature_stats[name];
+      currentFeatures[name] = (stat && stat.type === "numeric" && val !== "") ? Number(val) : val;
+      trueLabel = null;
     }
 
     async function runPrediction() {
-      const threshold = Number(document.getElementById("thresholdSlider").value || 0.5);
       const res = await fetch("/api/predict", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          dataset_key: currentDs,
-          features: currentFormState,
-          threshold: threshold
-        })
+        body: JSON.stringify({ dataset_key: currentKey, features: currentFeatures }),
       });
       const out = await res.json();
-      renderPredictionOutput(out);
-    }
 
-    async function predictFromJson() {
-      try {
-        const parsed = JSON.parse(document.getElementById("jsonInput").value);
-        currentFormState = parsed;
-        currentSampleTruth = null;
-        renderFeatureForm();
-        await runPrediction();
-      } catch (err) {
-        alert("Invalid JSON: " + err.message);
-      }
-    }
+      const box = document.getElementById("resultBox");
+      box.className = "result-box " + (out.is_attack ? "attack" : "normal");
+      document.getElementById("predLabel").textContent = out.predicted_class;
+      document.getElementById("predConf").textContent = (out.confidence * 100).toFixed(2) + "%";
+      document.getElementById("truthText").textContent = trueLabel
+        ? `Loaded test sample true label: ${trueLabel}`
+        : "Custom / edited user input";
+      document.getElementById("latencyInfo").textContent = `Inference time: ${out.latency_ms} ms`;
 
-    function renderPredictionOutput(out) {
-      const box = document.getElementById("verdictBox");
-      box.className = "verdict-box " + (out.is_attack ? "attack" : "normal");
-      document.getElementById("verdictLabel").textContent = out.predicted_class;
-      document.getElementById("verdictConf").textContent = (out.confidence * 100).toFixed(2) + "%";
-      document.getElementById("latencyBadge").textContent = `${out.latency_ms.toFixed(2)} ms · seq ${out.sequence_shape.join("×")}`;
-
-      let meta = out.is_attack ? "Intrusion / anomalous IoMT traffic detected" : "Benign / normal IoMT traffic";
-      if (currentSampleTruth) {
-        const match = currentSampleTruth === out.predicted_class;
-        meta += match ? ` · Matches True Label (${currentSampleTruth})` : ` · True Label: ${currentSampleTruth}`;
-      }
-      document.getElementById("verdictMeta").textContent = meta;
-
-      const probList = document.getElementById("probList");
-      const entries = Object.entries(out.probabilities);
-      probList.innerHTML = entries.map(([cls, p]) => {
-        const isBenign = cls === "Normal" || cls === "No Attack";
-        const color = isBenign ? "var(--ok)" : "var(--danger)";
+      document.getElementById("probBars").innerHTML = Object.entries(out.probabilities).map(([cls, p]) => {
+        const isSafe = cls === "Normal" || cls === "No Attack";
         return `
           <div class="prob-row">
-            <span style="font-weight:600;">${cls}</span>
-            <div class="prob-track"><div class="prob-fill" style="width:${(p*100).toFixed(2)}%; background:${color};"></div></div>
-            <span class="mono" style="text-align:right;">${(p*100).toFixed(2)}%</span>
-          </div>
-        `;
+            <strong>${cls}</strong>
+            <div class="bar-bg">
+              <div class="bar-fill" style="width:${(p * 100).toFixed(1)}%; background:${isSafe ? 'var(--ok)' : 'var(--danger)'};"></div>
+            </div>
+            <span style="text-align:right;">${(p * 100).toFixed(1)}%</span>
+          </div>`;
       }).join("");
-
-      const outlierDiv = document.getElementById("outlierBadges");
-      if (out.outlier_capped_features && out.outlier_capped_features.length > 0) {
-        outlierDiv.innerHTML = out.outlier_capped_features.map(f => `<span class="alert-chip">${f} capped (|z|>3)</span>`).join("");
-      } else {
-        outlierDiv.innerHTML = `<span class="ok-chip">No input features exceeded |z| &gt; 3</span>`;
-      }
-
-      document.getElementById("topFeatBody").innerHTML = (out.top_features_detail || []).map(f => `
-        <tr>
-          <td class="mono">${f.name}</td>
-          <td class="mono">${escapeHtml(String(f.raw_value))}</td>
-          <td class="mono" style="color:${Math.abs(f.z_score) > 2.5 ? 'var(--warn)' : 'var(--text)'}">${f.z_score}</td>
-          <td class="mono">${f.importance}</td>
-        </tr>
-      `).join("");
     }
 
-    function populateBatchExample() {
-      const s = overviewData[currentDs];
-      const cols = s.ranked_features.map(r => r.name);
-      const subset = currentSamples.slice(0, 5);
-      const lines = [cols.join(",")];
-      subset.forEach(item => {
-        lines.push(cols.map(c => {
-          const v = item.features[c] ?? "";
-          const str = String(v);
-          return str.includes(",") ? `"${str.replace(/"/g, '""')}"` : str;
-        }).join(","));
+    function renderConfusionMatrix(ds) {
+      const cm = ds.metrics.confusion_matrix;
+      const names = ds.class_names;
+      const total = Object.values(ds.test_counts).reduce((a, b) => a + b, 0);
+      document.getElementById("cmInfo").textContent = `Evaluated on ${total} held-out test samples`;
+
+      let html = `<table class="cm-table"><thead><tr><th>True \\ Pred</th>`;
+      names.forEach(c => { html += `<th>${c}</th>`; });
+      html += `</tr></thead><tbody>`;
+      cm.forEach((row, i) => {
+        html += `<tr><th>${names[i]}</th>`;
+        row.forEach((val, j) => {
+          html += `<td class="${i === j ? 'cm-diag' : ''}">${val}</td>`;
+        });
+        html += `</tr>`;
       });
-      document.getElementById("batchCsvInput").value = lines.join("\n");
+      html += `</tbody></table>`;
+      document.getElementById("cmWrap").innerHTML = html;
     }
 
-    function loadCsvFile(evt) {
-      const file = evt.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => { document.getElementById("batchCsvInput").value = e.target.result; };
-      reader.readAsText(file);
-    }
-
-    async function runBatchPrediction() {
-      const csvText = document.getElementById("batchCsvInput").value.trim();
-      if (!csvText) { alert("Paste CSV text or load a CSV file first."); return; }
-      const threshold = Number(document.getElementById("thresholdSlider").value || 0.5);
-      const res = await fetch("/api/predict_batch", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ dataset_key: currentDs, csv_text: csvText, threshold })
-      });
-      const out = await res.json();
-      if (!res.ok) { alert(out.detail || "Batch prediction failed"); return; }
-
-      const distChips = Object.entries(out.class_distribution)
-        .map(([k, v]) => `<span class="${(k==='Normal'||k==='No Attack')?'ok-chip':'danger-chip'}" style="margin-right:6px;">${k}: ${v}</span>`)
-        .join("");
-
-      document.getElementById("batchResults").innerHTML = `
-        <div style="margin-bottom:8px;">
-          <span class="card-sub">Processed <b>${out.total_rows}</b> rows in <b>${out.total_latency_ms} ms</b> (${out.avg_latency_ms} ms/row)</span><br/>
-          <div style="margin-top:6px;">${distChips}</div>
-        </div>
-        <div class="table-wrap" style="max-height:220px; overflow-y:auto;">
-          <table>
-            <thead><tr><th>Row</th><th>Prediction</th><th>Confidence</th><th>Outliers Capped</th></tr></thead>
-            <tbody>
-              ${out.predictions.map(p => `
-                <tr>
-                  <td class="mono">${p.row}</td>
-                  <td><span class="${p.is_attack ? 'danger-chip' : 'ok-chip'}">${p.predicted_class}</span></td>
-                  <td class="mono">${(p.confidence*100).toFixed(2)}%</td>
-                  <td class="mono">${p.outlier_capped_count}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    function renderPipelineSteps(s) {
-      const steps = [
-        { n: "STEP 1", title: "Label Encoding", desc: `Encoded categorical network attributes across ${s.num_raw_features} raw features.` },
-        { n: "STEP 2", title: "Median Imputation", desc: `Column medians replace missing values (Eq. 1).` },
-        { n: "STEP 3", title: "1:1 RUS Balancing", desc: `Balanced classes to ${Object.values(s.rus_counts).join(" / ")} samples (Eq. 2).` },
-        { n: "STEP 4", title: "Z-Score (θ = 3.0)", desc: `Outliers capped at μ ± 3σ and standardized (Eqs. 3–4).` },
-        { n: "STEP 5", title: "Stratified 85:15 Split", desc: `Balanced set split 85% train / 15% test preserving class proportions.` },
-        { n: "STEP 6", title: "RFE-SVM + BiGRU/RBWK", desc: `Selected ${s.num_selected_features} features (FSI=${s.fsi_score}); RBWK tuned BiGRU (dropout=0.5).` }
-      ];
-      document.getElementById("pipelineSteps").innerHTML = steps.map(st => `
-        <div class="step-box">
-          <div class="step-num">${st.n}</div>
-          <div class="step-name">${st.title}</div>
-          <div class="step-desc">${st.desc}</div>
-        </div>
-      `).join("");
-    }
-
-    function renderConfusionMatrix(s) {
-      const cm = s.metrics.confusion_matrix;
-      const names = s.class_names;
-      const n = names.length;
-      const totalTest = Object.values(s.test_counts).reduce((a, b) => a + b, 0);
-      document.getElementById("cmSubtitle").textContent = `${totalTest.toLocaleString()} test samples`;
-
-      const maxVal = Math.max(1, ...cm.flat());
-      let html = `<div class="cm-grid" style="grid-template-columns: 110px repeat(${n}, 1fr);">`;
-      html += `<div class="cm-header">True \\ Pred</div>`;
-      names.forEach(c => { html += `<div class="cm-header" title="${c}">${c}</div>`; });
-      for (let i = 0; i < n; i++) {
-        html += `<div class="cm-header" style="text-align:right; padding-right:8px;" title="${names[i]}">${names[i]}</div>`;
-        for (let j = 0; j < n; j++) {
-          const val = cm[i][j];
-          const alpha = 0.12 + 0.72 * (val / maxVal);
-          const bg = i === j ? `rgba(16, 185, 129, ${alpha})` : `rgba(239, 68, 68, ${alpha * 0.85})`;
-          html += `<div class="cm-cell" style="background:${bg};">${val.toLocaleString()}</div>`;
-        }
-      }
-      html += `</div>`;
-      document.getElementById("confusionMatrixContainer").innerHTML = html;
-    }
-
-    function renderRocChart(s) {
-      document.getElementById("aucSubtitle").textContent = `AUC-ROC = ${s.metrics.auc_roc.toFixed(4)}`;
-      const pts = s.roc_points || [];
-      const svg = document.getElementById("rocChart");
-      const W = 440, H = 220, pad = 34;
-      const gw = W - pad * 2, gh = H - pad * 2;
-      const toX = t => pad + t * gw;
-      const toY = v => H - pad - v * gh;
-
-      const tprPath = pts.map((p, i) => `${i===0?'M':'L'}${toX(p.threshold).toFixed(1)},${toY(p.tpr).toFixed(1)}`).join(" ");
-      const fprPath = pts.map((p, i) => `${i===0?'M':'L'}${toX(p.threshold).toFixed(1)},${toY(p.fpr).toFixed(1)}`).join(" ");
-
-      svg.innerHTML = `
-        <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#334155" />
-        <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H-pad}" stroke="#334155" />
-        <path d="${tprPath}" fill="none" stroke="#10b981" stroke-width="2.5" />
-        <path d="${fprPath}" fill="none" stroke="#38bdf8" stroke-width="2.5" />
-        <text x="${pad}" y="${pad-10}" fill="#10b981" font-size="11">● TPR</text>
-        <text x="${pad+52}" y="${pad-10}" fill="#38bdf8" font-size="11">● FPR</text>
-        <text x="${W/2}" y="${H-6}" fill="#8ea0c2" font-size="11" text-anchor="middle">Decision Threshold (0.0 → 1.0)</text>
-        <text x="10" y="${H/2}" fill="#8ea0c2" font-size="11" transform="rotate(-90 10 ${H/2})" text-anchor="middle">Rate</text>
-      `;
-    }
-
-    function renderConvChart(s) {
-      const hist = s.rbwk_history || [];
-      document.getElementById("rbwkSubtitle").textContent = `Best Val Loss: ${hist.length ? hist[hist.length-1].best_loss.toFixed(4) : "—"}`;
-      const svg = document.getElementById("convChart");
-      const W = 440, H = 220, pad = 34;
-      const gw = W - pad * 2, gh = H - pad * 2;
-      const losses = hist.map(h => h.best_loss);
-      const maxL = Math.max(...losses, 0.5), minL = Math.min(...losses, 0);
-      const range = Math.max(0.05, maxL - minL);
-      const path = hist.map((h, i) => {
-        const x = pad + (i / Math.max(1, hist.length - 1)) * gw;
-        const y = H - pad - ((h.best_loss - minL) / range) * gh;
-        return `${i===0?'M':'L'}${x.toFixed(1)},${y.toFixed(1)}`;
-      }).join(" ");
-      const dots = hist.map((h, i) => {
-        const x = pad + (i / Math.max(1, hist.length - 1)) * gw;
-        const y = H - pad - ((h.best_loss - minL) / range) * gh;
-        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#818cf8" />`;
-      }).join("");
-      svg.innerHTML = `
-        <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#334155" />
-        <line x1="${pad}" y1="${pad}" x2="${pad}" y2="${H-pad}" stroke="#334155" />
-        <path d="${path}" fill="none" stroke="#818cf8" stroke-width="2.5" />
-        ${dots}
-        <text x="${W/2}" y="${H-6}" fill="#8ea0c2" font-size="11" text-anchor="middle">RBWK Iteration (0 → ${Math.max(0, hist.length-1)})</text>
-        <text x="${pad}" y="${pad-10}" fill="#818cf8" font-size="11">Best Fitness Loss (${minL.toFixed(3)} – ${maxL.toFixed(3)})</text>
-      `;
-    }
-
-    function renderFeatChart(s) {
-      document.getElementById("fsiSubtitle").textContent = `FSI Stability = ${s.fsi_score}`;
-      const top = (s.ranked_features || []).slice(0, 8);
-      const maxImp = Math.max(0.001, ...top.map(t => t.importance));
-      const svg = document.getElementById("featChart");
-      const barH = 18, gap = 7, left = 115, maxW = 290;
-      svg.innerHTML = top.map((f, idx) => {
-        const y = 12 + idx * (barH + gap);
-        const w = (f.importance / maxImp) * maxW;
-        return `
-          <text x="${left-6}" y="${y+13}" fill="#e6edf7" font-size="11" text-anchor="end">${f.name.slice(0,14)}</text>
-          <rect x="${left}" y="${y}" width="${w.toFixed(1)}" height="${barH}" rx="4" fill="#38bdf8" opacity="0.85" />
-          <text x="${(left+w+6).toFixed(1)}" y="${y+13}" fill="#8ea0c2" font-size="10">${f.importance.toFixed(3)}</text>
-        `;
-      }).join("");
-    }
-
-    function renderBaselines(s) {
-      document.getElementById("baselineBody").innerHTML = (s.baselines || []).map((b, idx) => `
-        <tr style="${idx===0 ? 'background:rgba(56,189,248,0.08); font-weight:700;' : ''}">
+    function renderBaselines(baselines) {
+      document.getElementById("baselineBody").innerHTML = baselines.map((b, i) => `
+        <tr class="${i === 0 ? 'highlight' : ''}">
           <td>${b.method}</td>
-          <td class="mono">${(b.accuracy*100).toFixed(2)}%</td>
-          <td class="mono">${(b.precision*100).toFixed(2)}%</td>
-          <td class="mono">${(b.recall*100).toFixed(2)}%</td>
-          <td class="mono">${(b.f1*100).toFixed(2)}%</td>
-          <td class="mono">${b.auc_roc.toFixed(4)}</td>
+          <td>${(b.accuracy * 100).toFixed(2)}%</td>
+          <td>${(b.precision * 100).toFixed(2)}%</td>
+          <td>${(b.recall * 100).toFixed(2)}%</td>
+          <td>${(b.f1 * 100).toFixed(2)}%</td>
+          <td>${b.auc_roc.toFixed(4)}</td>
         </tr>
       `).join("");
     }
 
-    function renderAdvAndHp(s) {
-      const adv = s.adversarial_robustness || {};
-      const hp = s.best_hyperparameters || {};
-      document.getElementById("advAndHpContainer").innerHTML = `
-        <div class="table-wrap" style="margin-bottom:14px;">
-          <table>
-            <thead><tr><th>Evaluation Regime</th><th>Accuracy</th></tr></thead>
-            <tbody>
-              <tr><td>Clean Test Set (ε = 0)</td><td class="mono">${((adv.clean_accuracy||0)*100).toFixed(2)}%</td></tr>
-              <tr><td>FGSM Adversarial Perturbation (ε = 0.05)</td><td class="mono">${((adv.fgsm_eps005_accuracy||0)*100).toFixed(2)}%</td></tr>
-              <tr><td>PGD Adversarial Perturbation (ε = 0.10)</td><td class="mono">${((adv.pgd_eps010_accuracy||0)*100).toFixed(2)}%</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="card-sub" style="font-weight:600; margin-bottom:6px;">RBWK Optimal Hyperparameters</div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          ${Object.entries(hp).map(([k, v]) => `<span class="badge">${k}: ${v}</span>`).join("")}
-        </div>
-      `;
-    }
-
-    function renderMetaAndStats(s) {
-      document.getElementById("metaBody").innerHTML = (s.metaheuristic_comparisons || []).map((m, idx) => `
-        <tr style="${idx===0 ? 'background:rgba(56,189,248,0.08); font-weight:700;' : ''}">
-          <td>${m.method}</td>
-          <td class="mono">${(m.accuracy*100).toFixed(2)}%</td>
-          <td class="mono">${(m.f1*100).toFixed(2)}%</td>
-          <td class="mono">${m.auc_roc.toFixed(4)}</td>
-          <td class="mono">${m.tuning_time_sec}s</td>
-        </tr>
-      `).join("");
-
-      document.getElementById("statBody").innerHTML = (s.statistical_tests || []).map(st => `
-        <tr>
-          <td>${st.comparison}</td>
-          <td class="mono">${(st.rbwk_mean_acc*100).toFixed(2)}%</td>
-          <td class="mono">${(st.baseline_mean_acc*100).toFixed(2)}%</td>
-          <td class="mono">${st.t_statistic} (${st.t_p_value})</td>
-          <td class="mono">${st.wilcoxon_w} (${st.wilcoxon_p_value})</td>
-        </tr>
-      `).join("");
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    function esc(s) {
+      return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     init();
